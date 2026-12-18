@@ -62,7 +62,7 @@ export default buildConfig({
   secret: secret || 'dev-only-secret-change-me',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    pool: { connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL || '' },
     // Development syncs the schema automatically; production uses committed migrations.
     push: process.env.NODE_ENV !== 'production' && !process.env.VERCEL,
     migrationDir: path.resolve(dirname, 'migrations'),
