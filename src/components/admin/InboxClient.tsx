@@ -34,6 +34,33 @@ const STATUS_TABS: Array<{ label: string; value: string }> = [
 const PAGE_SIZE = 48
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif']
 
+// The host accepts uploads up to about 4.5 MB. Larger photos are shrunk here in the browser first
+// (longest side 2560 px, the size the server keeps anyway), keeping the date the photo was taken.
+const MAX_UPLOAD = 4 * 1024 * 1024
+async function prepareForUpload(file: File): Promise<{ file: File; takenAt?: string }> {
+  if (file.size <= MAX_UPLOAD || file.type === 'image/gif') return { file }
+  const head = new TextDecoder('latin1').decode(new Uint8Array(await file.slice(0, 256 * 1024).arrayBuffer()))
+  const m = head.match(/((?:19|20)\d\d):(\d\d):(\d\d) (\d\d):(\d\d):(\d\d)/)
+  const takenAt = m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}.000Z` : undefined
+  const bmp = await createImageBitmap(file)
+  const scale = Math.min(1, 2560 / Math.max(bmp.width, bmp.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bmp.width * scale)
+  canvas.height = Math.round(bmp.height * scale)
+  const ctx = canvas.getContext('2d')!
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height)
+  bmp.close()
+  let blob: Blob | null = null
+  for (const q of [0.92, 0.85, 0.75, 0.6]) {
+    blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', q))
+    if (blob && blob.size <= MAX_UPLOAD) break
+  }
+  if (!blob || blob.size > MAX_UPLOAD) throw new Error('This photo is too large to upload, even after shrinking it.')
+  return { file: new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }), takenAt }
+}
+
 const idOf = (v: Photo['project'] | Photo['possibleDuplicateOf']) => (v && typeof v === 'object' ? v.id : v ?? null)
 
 async function api<T>(url: string, init?: RequestInit): Promise<T> {
@@ -182,10 +209,11 @@ export function InboxClient({ projects, activities, google }: { projects: Projec
         const rel = (file as File & { webkitRelativePath?: string }).webkitRelativePath || ''
         const folder = rel.includes('/') ? rel.split('/').slice(0, -1).join(' / ') : ''
         set(i, { state: 'uploading' })
-        const fd = new FormData()
-        fd.append('file', file)
-        fd.append('_payload', JSON.stringify({ status: 'inbox', source: 'upload', sourceFolder: folder || undefined }))
         try {
+          const ready = await prepareForUpload(file)
+          const fd = new FormData()
+          fd.append('file', ready.file)
+          fd.append('_payload', JSON.stringify({ status: 'inbox', source: 'upload', sourceFolder: folder || undefined, takenAt: ready.takenAt }))
           await api('/api/media', { method: 'POST', body: fd })
           tally.done++
           set(i, { state: 'done' })

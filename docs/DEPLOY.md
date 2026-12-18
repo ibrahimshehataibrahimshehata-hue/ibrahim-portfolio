@@ -28,7 +28,6 @@ Passwords and keys go only into Vercel's settings pages. Never paste them into a
    | `RATE_LIMIT_SALT` | Another long random text, different from the first |
    | `ADMIN_EMAIL` | The email you will use to sign in to the admin |
    | `ADMIN_PASSWORD` | A strong password of at least 12 characters, used only for your first sign-in |
-   | `VERCEL_SUPPORT_LARGE_REQUEST_BODY` | `1` |
 
 6. Press **Deploy**. **The first deploy will fail. That is expected**, because the database doesn't exist yet.
 
@@ -73,6 +72,9 @@ Say that it's live. Claude will then check every page on the live site.
 | Vercel Hobby | Personal, non-commercial sites | A personal portfolio |
 | Neon Free | 1 GB database | Under 50 MB |
 | Vercel Blob | 1 GB files, 10 GB downloads per month | Room for a few hundred site photos (each stored at most 2560 px) |
+
+Photo uploads: Vercel accepts about 4.5 MB per upload, so the Photo inbox shrinks bigger photos in your browser
+before sending them. The date each photo was taken is kept.
 
 - **Slower first visit:** after 5 minutes without visitors the database sleeps, so the first visit after a quiet spell can take about a second longer.
 - **If a free limit is ever reached:** that service pauses until the next month. You are never charged on the free plans.
