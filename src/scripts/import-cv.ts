@@ -338,7 +338,7 @@ async function main() {
 
   const certs = [
     { name: 'API 570 Piping Inspector', issuer: 'API (American Petroleum Institute)', category: 'professional', pinned: false, order: 20 },
-    { name: 'ASME B31.3 Process Piping', issuer: '[Confirm issuer]', category: 'technical', pinned: false, order: 30 },
+    { name: 'ASME B31.3 Process Piping', issuer: 'Engineering Tracks', category: 'technical', pinned: false, order: 30 },
   ]
   for (const c of certs) {
     const found = await payload.find({ collection: 'certificates', where: { name: { equals: c.name } }, draft: true, limit: 1 })
