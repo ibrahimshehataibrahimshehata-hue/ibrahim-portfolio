@@ -10,8 +10,8 @@ export const Playlists: CollectionConfig = {
   access: { read: () => true, create: isLoggedIn, update: isLoggedIn, delete: isOwner },
   defaultSort: 'order',
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true },
-    { name: 'description', type: 'textarea', localized: true },
+    { name: 'title', type: 'text', required: true },
+    { name: 'description', type: 'textarea' },
     { name: 'youtubePlaylistUrl', type: 'text', admin: { description: 'Optional link to the same playlist on YouTube.' } },
     slugField('title'),
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },

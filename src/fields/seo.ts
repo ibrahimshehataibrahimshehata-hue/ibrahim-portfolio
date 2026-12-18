@@ -6,8 +6,8 @@ export const seoFields: Field = {
   label: 'Search engines and sharing',
   admin: { description: 'Optional. Leave empty to use the title and summary.' },
   fields: [
-    { name: 'metaTitle', type: 'text', localized: true, maxLength: 70 },
-    { name: 'metaDescription', type: 'textarea', localized: true, maxLength: 170 },
+    { name: 'metaTitle', type: 'text', maxLength: 70 },
+    { name: 'metaDescription', type: 'textarea', maxLength: 170 },
     { name: 'shareImage', type: 'upload', relationTo: 'media' },
   ],
 }

@@ -12,7 +12,7 @@ export const Videos: CollectionConfig = {
   access: { read: publishedOrLoggedIn, create: isLoggedIn, update: isLoggedIn, delete: isOwner },
   defaultSort: '-publishedAt',
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true },
+    { name: 'title', type: 'text', required: true },
     {
       name: 'youtubeUrl',
       type: 'text',
@@ -21,7 +21,7 @@ export const Videos: CollectionConfig = {
       admin: { description: 'Paste the video link, e.g. https://www.youtube.com/watch?v=…' },
     },
     { name: 'youtubeId', type: 'text', index: true, admin: { readOnly: true, position: 'sidebar' } },
-    { name: 'description', type: 'textarea', localized: true },
+    { name: 'description', type: 'textarea' },
     { type: 'row', fields: [
       { name: 'category', type: 'select', options: [...videoCategories] },
       { name: 'playlist', type: 'relationship', relationTo: 'playlists' },

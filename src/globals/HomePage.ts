@@ -10,13 +10,12 @@ export const HomePage: GlobalConfig = {
   versions: { drafts: true },
   access: { read: () => true, update: isLoggedIn },
   fields: [
-    { name: 'eyebrow', type: 'text', localized: true, defaultValue: 'Oil & Gas · Power Generation · Pipelines' },
-    { name: 'intro', type: 'textarea', localized: true, required: true },
+    { name: 'eyebrow', type: 'text', defaultValue: 'Oil & Gas · Power Generation · Pipelines' },
+    { name: 'intro', type: 'textarea', required: true },
     {
       name: 'stats',
       type: 'array',
       maxRows: 4,
-      localized: true,
       admin: { description: 'Counters under the introduction. Use only figures you can stand behind.' },
       fields: [
         { type: 'row', fields: [
@@ -27,20 +26,19 @@ export const HomePage: GlobalConfig = {
       ],
     },
     { name: 'selectedClients', type: 'array', fields: [{ name: 'name', type: 'text', required: true }] },
-    { name: 'materials', type: 'text', localized: true },
+    { name: 'materials', type: 'text' },
     {
       name: 'capabilities',
       type: 'array',
       maxRows: 4,
-      localized: true,
       fields: [
         { name: 'title', type: 'text', required: true },
         { name: 'text', type: 'textarea', required: true },
       ],
     },
-    { name: 'capabilitiesHeading', type: 'text', localized: true },
-    { name: 'contactHeading', type: 'text', localized: true },
-    { name: 'contactText', type: 'textarea', localized: true },
+    { name: 'capabilitiesHeading', type: 'text' },
+    { name: 'contactHeading', type: 'text' },
+    { name: 'contactText', type: 'textarea' },
   ],
   hooks: { afterChange: [revalidateGlobal] },
 }

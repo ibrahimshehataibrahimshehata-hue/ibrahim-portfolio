@@ -104,7 +104,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en' | 'en'[];
+  fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
     'home-page': HomePage;
@@ -115,7 +115,7 @@ export interface Config {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
   };
-  locale: 'en';
+  locale: null;
   widgets: {
     collections: CollectionsWidget;
   };

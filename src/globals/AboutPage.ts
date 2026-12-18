@@ -10,19 +10,18 @@ export const AboutPage: GlobalConfig = {
   versions: { drafts: true },
   access: { read: () => true, update: isLoggedIn },
   fields: [
-    { name: 'headline', type: 'text', localized: true },
-    { name: 'body', type: 'richText', localized: true },
+    { name: 'headline', type: 'text' },
+    { name: 'body', type: 'richText' },
     {
       name: 'education',
       type: 'array',
-      localized: true,
       fields: [
         { name: 'qualification', type: 'text', required: true },
         { type: 'row', fields: [{ name: 'institution', type: 'text' }, { name: 'year', type: 'text' }] },
       ],
     },
-    { name: 'languages', type: 'array', localized: true, fields: [{ type: 'row', fields: [{ name: 'language', type: 'text', required: true }, { name: 'level', type: 'text' }] }] },
-    { name: 'approach', type: 'array', localized: true, label: 'How I work', fields: [{ name: 'title', type: 'text', required: true }, { name: 'text', type: 'textarea' }] },
+    { name: 'languages', type: 'array', fields: [{ type: 'row', fields: [{ name: 'language', type: 'text', required: true }, { name: 'level', type: 'text' }] }] },
+    { name: 'approach', type: 'array', label: 'How I work', fields: [{ name: 'title', type: 'text', required: true }, { name: 'text', type: 'textarea' }] },
   ],
   hooks: { afterChange: [revalidateGlobal] },
 }

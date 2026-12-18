@@ -20,7 +20,7 @@ export const Documents: CollectionConfig = {
     adminThumbnail: 'preview',
   },
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true },
+    { name: 'title', type: 'text', required: true },
     {
       name: 'kind',
       type: 'select',

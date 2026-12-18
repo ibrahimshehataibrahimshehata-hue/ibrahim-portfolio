@@ -13,7 +13,7 @@ export const Certificates: CollectionConfig = {
   access: { read: publishedOrLoggedIn, create: isLoggedIn, update: isLoggedIn, delete: isOwner },
   defaultSort: 'order',
   fields: [
-    { name: 'name', type: 'text', required: true, localized: true },
+    { name: 'name', type: 'text', required: true },
     { type: 'row', fields: [
       { name: 'issuer', type: 'text', required: true, label: 'Issuing organisation' },
       { name: 'category', type: 'select', required: true, options: [...certificateCategories] },
@@ -26,7 +26,7 @@ export const Certificates: CollectionConfig = {
       { name: 'certificateNumber', type: 'text' },
       { name: 'showNumber', type: 'checkbox', label: 'Show the number publicly', defaultValue: false },
     ] },
-    { name: 'description', type: 'textarea', localized: true },
+    { name: 'description', type: 'textarea' },
     { name: 'file', type: 'upload', relationTo: 'documents', admin: { description: 'Scan or PDF. Visitors see it only if the document is approved for publication.' } },
     { name: 'verifyUrl', type: 'text', label: 'Verification link', admin: { description: 'Public page where an employer can verify this certificate.' } },
     slugField('name'),

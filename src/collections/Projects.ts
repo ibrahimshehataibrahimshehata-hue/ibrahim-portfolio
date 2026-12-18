@@ -25,19 +25,18 @@ export const Projects: CollectionConfig = {
         {
           label: 'Summary',
           fields: [
-            { name: 'title', type: 'text', required: true, localized: true, label: 'Project name' },
+            { name: 'title', type: 'text', required: true, label: 'Project name' },
             {
               name: 'headline',
               type: 'text',
-              localized: true,
               label: 'Outcome headline',
               admin: { description: 'What was achieved, e.g. "Installed and hydrotested the plant piping for…". Shown as the page title.' },
             },
-            { name: 'summary', type: 'textarea', localized: true, admin: { description: 'One or two sentences for cards and search results.' } },
+            { name: 'summary', type: 'textarea', admin: { description: 'One or two sentences for cards and search results.' } },
             {
               type: 'row',
               fields: [
-                { name: 'city', type: 'text', localized: true },
+                { name: 'city', type: 'text' },
                 { name: 'country', type: 'select', options: [...countries], index: true },
               ],
             },
@@ -58,8 +57,8 @@ export const Projects: CollectionConfig = {
             {
               type: 'row',
               fields: [
-                { name: 'projectType', type: 'text', localized: true, admin: { description: 'e.g. Gas processing plant, combined-cycle power plant' } },
-                { name: 'position', type: 'text', localized: true, label: 'My position' },
+                { name: 'projectType', type: 'text', admin: { description: 'e.g. Gas processing plant, combined-cycle power plant' } },
+                { name: 'position', type: 'text', label: 'My position' },
               ],
             },
             { name: 'categories', type: 'select', hasMany: true, options: [...projectCategories], index: true },
@@ -69,13 +68,12 @@ export const Projects: CollectionConfig = {
         {
           label: 'Story',
           fields: [
-            { name: 'overview', type: 'richText', localized: true },
-            { name: 'scope', type: 'array', localized: true, labels: { singular: 'Scope item', plural: 'Scope of work' }, fields: [{ name: 'item', type: 'text', required: true }] },
-            { name: 'responsibilities', type: 'array', localized: true, fields: [{ name: 'item', type: 'text', required: true }] },
+            { name: 'overview', type: 'richText' },
+            { name: 'scope', type: 'array', labels: { singular: 'Scope item', plural: 'Scope of work' }, fields: [{ name: 'item', type: 'text', required: true }] },
+            { name: 'responsibilities', type: 'array', fields: [{ name: 'item', type: 'text', required: true }] },
             {
               name: 'delivered',
               type: 'array',
-              localized: true,
               label: 'What I delivered',
               admin: { description: 'Headline blocks. Enter quantities only if you can confirm them.' },
               fields: [
@@ -90,11 +88,10 @@ export const Projects: CollectionConfig = {
                 { name: 'text', type: 'textarea' },
               ],
             },
-            { name: 'activities', type: 'array', localized: true, label: 'Construction activities', fields: [{ name: 'item', type: 'text', required: true }] },
+            { name: 'activities', type: 'array', label: 'Construction activities', fields: [{ name: 'item', type: 'text', required: true }] },
             {
               name: 'challenges',
               type: 'array',
-              localized: true,
               label: 'Challenges and solutions',
               fields: [
                 { name: 'challenge', type: 'text', required: true },
@@ -116,7 +113,7 @@ export const Projects: CollectionConfig = {
                   { name: 'before', type: 'upload', relationTo: 'media', required: true },
                   { name: 'after', type: 'upload', relationTo: 'media', required: true },
                 ] },
-                { name: 'caption', type: 'text', localized: true },
+                { name: 'caption', type: 'text' },
               ],
             },
             { name: 'videos', type: 'relationship', relationTo: 'videos', hasMany: true },

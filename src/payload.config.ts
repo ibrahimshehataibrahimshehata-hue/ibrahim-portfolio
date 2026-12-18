@@ -34,6 +34,7 @@ const useS3 = Boolean(process.env.S3_BUCKET)
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
   admin: {
+    avatar: 'default', // no Gravatar: avoids sending a hash of the login email to a third party
     user: Users.slug,
     meta: { titleSuffix: ' · Portfolio admin' },
     importMap: { baseDir: path.resolve(dirname) },
@@ -53,12 +54,6 @@ export default buildConfig({
   },
   collections: [Projects, Experience, Certificates, Skills, Videos, Playlists, Profiles, Media, Documents, Messages, Users],
   globals: [SiteSettings, HomePage, AboutPage],
-  localization: {
-    // English now; add { label: 'العربية', code: 'ar', rtl: true } here to open Arabic translations.
-    locales: [{ label: 'English', code: 'en' }],
-    defaultLocale: 'en',
-    fallback: true,
-  },
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

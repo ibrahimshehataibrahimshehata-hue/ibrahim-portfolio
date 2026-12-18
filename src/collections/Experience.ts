@@ -13,20 +13,20 @@ export const Experience: CollectionConfig = {
   defaultSort: '-startDate',
   fields: [
     { type: 'row', fields: [
-      { name: 'position', type: 'text', required: true, localized: true },
+      { name: 'position', type: 'text', required: true },
       { name: 'employer', type: 'text', required: true },
     ] },
     { type: 'row', fields: [
-      { name: 'city', type: 'text', localized: true },
+      { name: 'city', type: 'text' },
       { name: 'country', type: 'select', options: [...countries] },
     ] },
     { type: 'row', fields: [
       { name: 'startDate', type: 'date', required: true, admin: { date: { pickerAppearance: 'monthOnly', displayFormat: 'MMM yyyy' } } },
       { name: 'endDate', type: 'date', admin: { date: { pickerAppearance: 'monthOnly', displayFormat: 'MMM yyyy' }, description: 'Leave empty for your current role.' } },
     ] },
-    { name: 'sector', type: 'text', localized: true, admin: { description: 'e.g. Oil & Gas, Power generation' } },
-    { name: 'summary', type: 'textarea', localized: true },
-    { name: 'achievements', type: 'array', localized: true, admin: { description: 'Lead with results where you can confirm them.' }, fields: [{ name: 'item', type: 'text', required: true }] },
+    { name: 'sector', type: 'text', admin: { description: 'e.g. Oil & Gas, Power generation' } },
+    { name: 'summary', type: 'textarea' },
+    { name: 'achievements', type: 'array', admin: { description: 'Lead with results where you can confirm them.' }, fields: [{ name: 'item', type: 'text', required: true }] },
     { name: 'projects', type: 'relationship', relationTo: 'projects', hasMany: true },
   ],
   hooks: revalidateHooks,

@@ -70,13 +70,11 @@ export const Media: CollectionConfig = {
     {
       name: 'caption',
       type: 'text',
-      localized: true,
       admin: { description: 'Shown under the photo: activity, place, date.' },
     },
     {
       name: 'alt',
       type: 'text',
-      localized: true,
       admin: { description: 'Describes the photo for screen readers and search engines. Uses the caption if empty.' },
     },
     { name: 'project', type: 'relationship', relationTo: 'projects', index: true, admin: { position: 'sidebar' } },

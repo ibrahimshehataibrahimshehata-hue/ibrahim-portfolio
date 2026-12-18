@@ -11,9 +11,9 @@ export const Skills: CollectionConfig = {
   access: { read: publishedOrLoggedIn, create: isLoggedIn, update: isLoggedIn, delete: isOwner },
   defaultSort: 'order',
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true },
-    { name: 'intro', type: 'textarea', localized: true },
-    { name: 'items', type: 'array', localized: true, fields: [
+    { name: 'title', type: 'text', required: true },
+    { name: 'intro', type: 'textarea' },
+    { name: 'items', type: 'array', fields: [
       { name: 'name', type: 'text', required: true },
       { name: 'detail', type: 'text', admin: { description: 'Optional, e.g. ASTM A335 P11/P22' } },
     ] },

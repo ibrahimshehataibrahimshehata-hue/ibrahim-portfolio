@@ -22,7 +22,7 @@ export const Profiles: CollectionConfig = {
       label: 'Profile link',
       validate: (value: string | null | undefined) => !value || /^https:\/\/[^\s]+$/.test(value) || 'Enter a full link starting with https://',
     },
-    { name: 'description', type: 'text', localized: true, admin: { description: 'One line, e.g. "Full career history and recommendations"' } },
+    { name: 'description', type: 'text', admin: { description: 'One line, e.g. "Full career history and recommendations"' } },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
   ],
   hooks: {
