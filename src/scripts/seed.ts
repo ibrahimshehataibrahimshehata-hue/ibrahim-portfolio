@@ -21,6 +21,7 @@ async function main() {
       name: 'Ibrahim Shehata',
       jobTitle: 'Senior Mechanical Construction Engineer',
       specialty: 'Piping & Pipeline Specialist',
+      youtubeChannelUrl: 'https://www.youtube.com/@ibrahimshehata2047',
       metaDescription:
         'Senior Mechanical Construction Engineer: 9+ years on piping, pipeline, refinery and power projects in Saudi Arabia, Egypt and Iraq. API 570 and CSWIP 3.1 certified.',
     },
@@ -114,6 +115,15 @@ async function main() {
       draft: true,
       data: { _status: 'draft', platform: platform as never, label, order: (i + 1) * 10 },
     })
+  }
+
+  // Profile links the owner has confirmed: published with their address.
+  const confirmedLinks: Record<string, string> = {
+    linkedin: 'https://www.linkedin.com/in/ibrahim-shehata-b55883151',
+    youtube: 'https://www.youtube.com/@ibrahimshehata2047',
+  }
+  for (const [platform, url] of Object.entries(confirmedLinks)) {
+    await payload.update({ collection: 'profiles', where: { platform: { equals: platform } }, context, data: { url, _status: 'published' } })
   }
 
   payload.logger.info('Seed complete: only confirmed facts (brief and CV) were added.')
