@@ -36,7 +36,8 @@ BASE_URL=http://localhost:3001 node tests/e2e/smoke.cjs                         
 Step-by-step free deployment on Vercel (Neon database, Vercel Blob files): [docs/DEPLOY.md](docs/DEPLOY.md).
 Production builds run `npm run vercel-build`: database migrations, then `src/scripts/setup-production.ts`
 (creates the owner account and loads the approved content on a brand-new database only), then `next build`.
-After changing a collection's fields, create a migration with `npm run payload migrate:create <name>` and commit it.
+After changing a collection's fields, create a migration with storage switched on (the storage adapter adds columns):
+`BLOB_READ_WRITE_TOKEN=vercel_blob_rw_x_y npm run payload migrate:create <name>`, and commit it.
 
 ## Optional services (all have free tiers; none are required to run)
 S3-compatible storage (Supabase Storage / Cloudflare R2), Cloudflare Turnstile, Resend email, Google Drive/Photos pickers. See `.env.example`.

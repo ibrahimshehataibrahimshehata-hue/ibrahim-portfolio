@@ -330,6 +330,7 @@ export interface Media {
   sha256?: string | null;
   phash?: string | null;
   blurDataURL?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -452,6 +453,7 @@ export interface Document {
    * Private notes, never shown on the site.
    */
   notes?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -953,6 +955,7 @@ export interface MediaSelect<T extends boolean = true> {
   sha256?: T;
   phash?: T;
   blurDataURL?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1029,6 +1032,7 @@ export interface DocumentsSelect<T extends boolean = true> {
   approvedForPublication?: T;
   versionLabel?: T;
   notes?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
