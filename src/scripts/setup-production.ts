@@ -14,6 +14,7 @@ import { getPayload, type CollectionSlug, type GlobalSlug, type Payload } from '
 
 import config from '../payload.config'
 import { applyCredentialUpdates } from './credentials-update'
+import { applyExperienceDateUpdates } from './experience-dates-update'
 import { run as importCv } from './import-cv'
 import { run as importYoutube } from './import-youtube'
 import { run as seed } from './seed'
@@ -70,6 +71,7 @@ async function loadContent(payload: Payload) {
   await publishGlobal(payload, 'home-page')
   await publishGlobal(payload, 'about-page')
   await applyCredentialUpdates(payload)
+  await applyExperienceDateUpdates(payload)
   payload.logger.info(`Content loaded and published: ${JSON.stringify(counts)}.`)
 }
 

@@ -172,7 +172,7 @@ const projects: P[] = [
     projectType: 'Power station (HRSG and steam turbine)',
     position: 'Piping Engineer',
     startDate: '2021-07-01',
-    endDate: '2022-03-01',
+    endDate: '2022-02-01',
     categories: ['power-generation', 'mechanical-construction'],
     scope: ['HRSG piping', 'Steam turbine piping', 'Complex pipe support structures'],
     responsibilities: [
@@ -212,7 +212,7 @@ const projects: P[] = [
     client: 'Egyptian Refining Company (ERC)',
     projectType: 'Oil refinery construction',
     position: 'Piping Engineer',
-    startDate: '2018-06-01',
+    startDate: '2018-07-01',
     endDate: '2019-07-01',
     categories: ['refineries', 'oil-gas'],
     responsibilities: [
@@ -230,7 +230,7 @@ const projects: P[] = [
     projectType: 'Combined cycle power plant',
     position: 'Piping Engineer',
     startDate: '2017-08-01',
-    endDate: '2018-07-01',
+    endDate: '2018-06-01',
     categories: ['power-generation'],
     scope: ['STG piping', 'HRSG piping', 'Firefighting systems'],
     responsibilities: [
@@ -267,7 +267,7 @@ const experience = [
     projects: ['midor'],
   },
   {
-    employer: 'KAR Electrical Company', position: 'Piping Engineer', country: 'iraq', startDate: '2021-04-01', endDate: '2022-03-01', sector: 'Power',
+    employer: 'KAR Electrical Power Production Trading FZE', position: 'Mechanical Engineer', country: 'iraq', startDate: '2021-04-01', endDate: '2022-02-01', sector: 'Power',
     summary: 'HRSG and steam turbine piping at Rumaila and Shatt Al-Basrah power stations.',
     achievements: ['Delivered HRSG and steam turbine piping at Shatt Al-Basrah 3 months ahead of schedule with 100% QC compliance'],
     projects: ['shatt-al-basrah', 'rumaila'],
@@ -279,13 +279,13 @@ const experience = [
     projects: ['midor'],
   },
   {
-    employer: 'GS Engineering & Construction (GS E&C)', position: 'Piping Engineer', country: 'egypt', startDate: '2018-06-01', endDate: '2019-07-01', sector: 'Refinery',
+    employer: 'GS Engineering & Construction (GS E&C)', position: 'Piping Engineer', country: 'egypt', startDate: '2018-07-01', endDate: '2019-07-01', sector: 'Refinery',
     summary: 'Piping fabrication and installation on the Mostorod Egyptian Refining Project for ERC.',
     achievements: [],
     projects: ['mostorod-gsec'],
   },
   {
-    employer: 'Orascom Construction PLC', position: 'Piping Engineer', country: 'egypt', startDate: '2017-08-01', endDate: '2018-07-01', sector: 'Power',
+    employer: 'DELTA Contracting (subcontractor to Orascom Construction)', position: 'Piping Engineer', country: 'egypt', startDate: '2017-08-01', endDate: '2018-06-01', sector: 'Power',
     summary: 'STG and HRSG piping at the West Damietta Combined Cycle Power Plant.',
     achievements: [],
     projects: ['west-damietta'],
