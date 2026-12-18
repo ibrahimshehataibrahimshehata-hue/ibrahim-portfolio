@@ -4,6 +4,7 @@ import { draftMode } from 'next/headers'
 import React from 'react'
 
 import { Analytics } from '../../components/site/Analytics'
+import { ContactDock } from '../../components/site/ContactDock'
 import { Footer } from '../../components/site/Footer'
 import { HeaderNav } from '../../components/site/HeaderNav'
 import { LivePreviewListener } from '../../components/site/LivePreviewListener'
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <Footer />
+        <ContactDock />
         {s.analyticsEnabled && s.gaMeasurementId && !draft.isEnabled && <Analytics measurementId={s.gaMeasurementId} />}
         {draft.isEnabled && <LivePreviewListener serverURL={siteUrl()} />}
       </body>

@@ -397,6 +397,8 @@ async function main() {
       await payload.updateGlobal({ slug: 'site-settings', context, data: { currentCv: doc.id } })
     }
   }
+  // Phone number as printed on the CV, which the owner approved for publication. It also feeds the WhatsApp buttons.
+  await payload.updateGlobal({ slug: 'site-settings', context, data: { phone: '+966 53 568 6604', whatsapp: '+966 53 568 6604' } })
   payload.logger.info('CV content imported as drafts. Nothing new is public until you publish it.')
   process.exit(0)
 }
