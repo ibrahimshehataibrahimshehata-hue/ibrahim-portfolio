@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { asImage } from '../../lib/data'
-import { fmtYear } from '../../lib/format'
+import { yearSpan } from '../../lib/format'
 import { labelOf, countries, projectCategories } from '../../lib/options'
 import type { Project } from '../../payload-types'
 import { PhotoSlot, Picture } from './Picture'
@@ -14,9 +14,9 @@ export function projectMeta(p: Project) {
 
 export function ProjectCard({ project, large = false }: { project: Project; large?: boolean }) {
   const img = asImage(project.heroImage)
-  const years = [fmtYear(project.startDate), project.endDate ? fmtYear(project.endDate) : project.startDate ? 'present' : ''].filter(Boolean)
+  const years = yearSpan(project.startDate, project.endDate)
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel">
+    <article className={`group relative flex flex-col overflow-hidden rounded-xl border border-line bg-panel ${large ? "" : "h-full"}`}>
       <div className={`relative overflow-hidden bg-steel-2 ${large ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}>
         {img ? (
           <Picture image={img} className="block h-full w-full" imgClassName="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" sizes={large ? '(min-width:1024px) 60vw, 100vw' : '(min-width:1024px) 30vw, 100vw'} />
@@ -36,7 +36,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
           {project.client ? `${project.headline ? ' · ' : ''}Client: ${project.client}` : ''}
           {project.position ? ` · My role: ${project.position}` : ''}
         </p>
-        {years.length > 0 && <p className="mt-auto pt-3 text-[13px] text-mut">{years.join(' – ')}</p>}
+        {years && <p className="mt-auto pt-3 text-[13px] text-mut">{years}</p>}
       </div>
     </article>
   )

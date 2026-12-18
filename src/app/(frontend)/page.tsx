@@ -8,7 +8,7 @@ import { ProjectCard } from '../../components/site/ProjectCard'
 import { SectionHead, btnGhostDark, btnPrimary } from '../../components/site/ui'
 import { VideoCard } from '../../components/site/VideoCard'
 import { asImage, getCertificates, getExperience, getHome, getProfiles, getProjects, getSettings, getSkills, getVideos } from '../../lib/data'
-import { fmtYear } from '../../lib/format'
+import { fmtYear, yearSpan } from '../../lib/format'
 import { JsonLd, personLd } from '../../lib/jsonld'
 import { certificateCategories, countries, labelOf } from '../../lib/options'
 
@@ -115,7 +115,7 @@ export default async function Home() {
               {timeline.map((e) => (
                 <li key={e.id} className="relative pl-6 md:pt-8 md:pl-0">
                   <span aria-hidden className="absolute top-1.5 left-0 h-3.5 w-3.5 rounded-full border-[3px] border-accent bg-panel md:top-0" />
-                  <p className="text-[13.5px] text-mut">{fmtYear(e.startDate)} – {e.endDate ? fmtYear(e.endDate) : 'present'}{e.country ? ` · ${labelOf(countries, e.country)}` : ''}</p>
+                  <p className="text-[13.5px] text-mut">{yearSpan(e.startDate, e.endDate)}{e.country ? ` · ${labelOf(countries, e.country)}` : ''}</p>
                   <h3 className="mt-1 text-lg font-extrabold">{e.position}</h3>
                   <p className="text-[15px] text-mut">{e.employer}{e.sector ? ` · ${e.sector}` : ''}</p>
                 </li>
@@ -128,7 +128,7 @@ export default async function Home() {
       {featured.length > 0 && (
         <section className="wrap py-16 sm:py-20" aria-labelledby="featured">
           <SectionHead id="featured" title="Featured projects" href="/projects" linkLabel="All projects" />
-          <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+          <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr] lg:items-start">
             <ProjectCard project={featured[0]} large />
             {featured.length > 1 && (
               <div className="grid gap-5">

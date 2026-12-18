@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }: Props) {
           ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-steel via-steel/70 to-steel/20" />
         </div>
-        <div className="wrap relative pt-24 pb-12 sm:pt-40">
+        <div className={`wrap relative pb-12 ${hero ? 'pt-24 sm:pt-40' : 'pt-12 sm:pt-16'}`}>
           <nav aria-label="Breadcrumb" className="mb-4 text-sm text-on-steel-mut">
             <Link href="/projects" className="no-underline hover:underline">Projects</Link>
             {cat && (<> / <Link href={`/projects?category=${cat}`} className="no-underline hover:underline">{labelOf(projectCategories, cat)}</Link></>)}
