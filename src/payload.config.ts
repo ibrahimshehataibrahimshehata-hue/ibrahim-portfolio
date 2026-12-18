@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
@@ -27,9 +28,12 @@ const dirname = path.dirname(filename)
 const secret = process.env.PAYLOAD_SECRET
 if (!secret && process.env.NODE_ENV === 'production') throw new Error('PAYLOAD_SECRET must be set')
 
-// Cloud storage (Supabase Storage, Cloudflare R2 or any S3-compatible bucket) when configured;
-// local disk otherwise. Files still go through Payload, so access rules apply to every download.
-const useS3 = Boolean(process.env.S3_BUCKET)
+// File storage: Vercel Blob when its token is set (the free hosting setup), otherwise any
+// S3-compatible bucket when configured, otherwise local disk. Either way files are served through
+// Payload, so the approval rules apply to every download; stored file names get a random suffix so
+// the storage addresses cannot be guessed.
+const blobToken = process.env.BLOB_READ_WRITE_TOKEN
+const useS3 = !blobToken && Boolean(process.env.S3_BUCKET)
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
@@ -60,12 +64,14 @@ export default buildConfig({
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
     // Development syncs the schema automatically; production uses committed migrations.
-    push: process.env.NODE_ENV !== 'production',
+    push: process.env.NODE_ENV !== 'production' && !process.env.VERCEL,
     migrationDir: path.resolve(dirname, 'migrations'),
   }),
   upload: { limits: { fileSize: 25 * 1024 * 1024 } },
   sharp,
-  plugins: useS3
+  plugins: blobToken
+    ? [vercelBlobStorage({ collections: { media: true, documents: true }, token: blobToken, addRandomSuffix: true })]
+    : useS3
     ? [
         s3Storage({
           collections: { media: true, documents: true },

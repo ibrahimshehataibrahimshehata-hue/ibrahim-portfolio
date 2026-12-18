@@ -5,14 +5,13 @@
  *
  *   npm run seed
  */
-import { getPayload } from 'payload'
+import { getPayload, type Payload } from 'payload'
 
 import config from '../payload.config'
 
 const context = { disableRevalidate: true }
 
-async function main() {
-  const payload = await getPayload({ config })
+export async function run(payload: Payload) {
 
   await payload.updateGlobal({
     slug: 'site-settings',
@@ -127,12 +126,15 @@ async function main() {
   }
 
   payload.logger.info('Seed complete: only confirmed facts (brief and CV) were added.')
-  process.exit(0)
 }
 
-try {
-  await main()
-} catch (e) {
-  console.error(e)
-  process.exit(1)
+// Run directly (npm run / payload run); setup-production.ts imports run() instead.
+if (process.argv.some((a) => a.endsWith('seed.ts'))) {
+  try {
+    await run(await getPayload({ config }))
+    process.exit(0)
+  } catch (e) {
+    console.error(e)
+    process.exit(1)
+  }
 }

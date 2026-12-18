@@ -9,7 +9,7 @@
  */
 import fs from 'fs'
 import path from 'path'
-import { getPayload } from 'payload'
+import { getPayload, type Payload } from 'payload'
 
 import config from '../payload.config'
 
@@ -292,8 +292,7 @@ const experience = [
   },
 ]
 
-async function main() {
-  const payload = await getPayload({ config })
+export async function run(payload: Payload, cvPdf?: string) {
   const ids: Record<string, number> = {}
 
   for (const p of projects) {
@@ -384,7 +383,7 @@ async function main() {
   })
 
   // Store the CV file privately. It is offered for download only after it is approved for publication.
-  const file = process.argv.slice(2).find((a) => a.endsWith('.pdf'))
+  const file = cvPdf
   if (file && fs.existsSync(file)) {
     const found = await payload.find({ collection: 'documents', where: { kind: { equals: 'cv' } }, limit: 1 })
     if (!found.docs.length) {
@@ -400,7 +399,15 @@ async function main() {
   // Phone number as printed on the CV, which the owner approved for publication. It also feeds the WhatsApp buttons.
   await payload.updateGlobal({ slug: 'site-settings', context, data: { phone: '+966 53 568 6604', whatsapp: '+966 53 568 6604' } })
   payload.logger.info('CV content imported as drafts. Nothing new is public until you publish it.')
-  process.exit(0)
 }
 
-await main()
+// Run directly (npm run / payload run); setup-production.ts imports run() instead.
+if (process.argv.some((a) => a.endsWith('import-cv.ts'))) {
+  try {
+    await run(await getPayload({ config }), process.argv.slice(2).find((a) => a.endsWith('.pdf')))
+    process.exit(0)
+  } catch (e) {
+    console.error(e)
+    process.exit(1)
+  }
+}

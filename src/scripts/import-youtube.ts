@@ -6,7 +6,7 @@
  *
  *   npx payload run src/scripts/import-youtube.ts
  */
-import { getPayload } from 'payload'
+import { getPayload, type Payload } from 'payload'
 
 import config from '../payload.config'
 
@@ -48,8 +48,7 @@ const videos: V[] = [
   { id: 'tVYvVX1T3IY', category: 'site', title: 'First day on site: what a piping engineer should know before entering a refinery' },
 ]
 
-async function main() {
-  const payload = await getPayload({ config })
+export async function run(payload: Payload) {
   const pl: Record<string, number> = {}
   for (const { key, ...p } of playlists) {
     const found = await payload.find({ collection: 'playlists', where: { title: { equals: p.title } }, limit: 1 })
@@ -77,7 +76,15 @@ async function main() {
     added++
   }
   payload.logger.info(`YouTube: ${Object.keys(pl).length} playlists, ${added} videos added as drafts.`)
-  process.exit(0)
 }
 
-await main()
+// Run directly (npm run / payload run); setup-production.ts imports run() instead.
+if (process.argv.some((a) => a.endsWith('import-youtube.ts'))) {
+  try {
+    await run(await getPayload({ config }))
+    process.exit(0)
+  } catch (e) {
+    console.error(e)
+    process.exit(1)
+  }
+}
