@@ -399,6 +399,10 @@ export interface Video {
   description?: string | null;
   category?: ('site' | 'welding' | 'hydrotest' | 'fabrication' | 'explainer' | 'other') | null;
   playlist?: (number | null) | Playlist;
+  /**
+   * 1 = first. Videos in a playlist are shown in this order.
+   */
+  episode?: number | null;
   project?: (number | null) | Project;
   publishedAt?: string | null;
   featured?: boolean | null;
@@ -896,6 +900,7 @@ export interface VideosSelect<T extends boolean = true> {
   description?: T;
   category?: T;
   playlist?: T;
+  episode?: T;
   project?: T;
   publishedAt?: T;
   featured?: T;

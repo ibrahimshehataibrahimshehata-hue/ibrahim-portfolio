@@ -25,6 +25,7 @@ export const Videos: CollectionConfig = {
     { type: 'row', fields: [
       { name: 'category', type: 'select', options: [...videoCategories] },
       { name: 'playlist', type: 'relationship', relationTo: 'playlists' },
+      { name: 'episode', type: 'number', min: 1, label: 'Position in playlist', admin: { description: '1 = first. Videos in a playlist are shown in this order.' } },
     ] },
     { name: 'project', type: 'relationship', relationTo: 'projects' },
     { name: 'publishedAt', type: 'date', admin: { position: 'sidebar' } },

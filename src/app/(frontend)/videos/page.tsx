@@ -28,7 +28,8 @@ function VideoTile({ v }: { v: Video }) {
 export default async function VideosPage() {
   const [videos, playlists, s] = await Promise.all([getVideos(), getPlaylists(), getSettings()])
   const valid = videos.filter((v) => v.youtubeId)
-  const byPlaylist = playlists.map((p) => ({ p, items: valid.filter((v) => (typeof v.playlist === 'object' ? v.playlist?.id : v.playlist) === p.id) })).filter((g) => g.items.length)
+  const byEpisode = (a: Video, b: Video) => (a.episode ?? 999) - (b.episode ?? 999)
+  const byPlaylist = playlists.map((p) => ({ p, items: valid.filter((v) => (typeof v.playlist === 'object' ? v.playlist?.id : v.playlist) === p.id).sort(byEpisode) })).filter((g) => g.items.length)
   const loose = valid.filter((v) => !v.playlist || !byPlaylist.some((g) => g.items.includes(v)))
   return (
     <>
