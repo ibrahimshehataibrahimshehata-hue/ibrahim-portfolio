@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --bg: #f4f3ef;
+  --panel: #ffffff;
+  --ink: #13181d;
+  --mut: #56616b;
+  --line: #d9dbdb;
+  --chip: #eceae4;
+  --link: #b8401a;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #0d1318;
+  --panel: #141c23;
+  --ink: #e7eaec;
+  --mut: #9ba6af;
+  --line: #26323c;
+  --chip: #1f2a33;
+  --link: #ff8a5c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-line: var(--line);
+  --color-chip: var(--chip);
+  --color-link: var(--link);
+  --color-steel: #16212a;
+  --color-steel-2: #22313d;
+  --color-steel-3: #0f171d;
+  --color-accent: #e2582c;
+  --color-accent-soft: #ff9a70;
+  --color-galv: #8c9aa5;
+  --color-on-steel: #e9edf0;
+  --color-on-steel-mut: #b6c1c9;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-archivo), 'Arial Narrow', system-ui, sans-serif;
+}
+
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; overflow-x: clip; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; }
+::selection { background: #e2582c; color: #fff; }
+:focus-visible { outline: 3px solid #e2582c; outline-offset: 2px; border-radius: 4px; }
+a { color: inherit; }
+
+@utility wrap { max-width: 1240px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+@utility prose-site {
+  & p { margin-block: 0 1em; max-width: 70ch; }
+  & h2 { font-size: 1.6rem; font-weight: 800; margin: 1.6em 0 .5em; }
+  & h3 { font-size: 1.25rem; font-weight: 700; margin: 1.4em 0 .4em; }
+  & ul, & ol { padding-left: 1.2em; margin-block: 0 1em; }
+  & ul { list-style: disc; } & ol { list-style: decimal; }
+  & li { margin: .3em 0; }
+  & a { color: var(--link); text-decoration: underline; }
+  & blockquote { border-left: 3px solid #e2582c; padding-left: 1em; color: var(--mut); }
+}
+@utility link-arrow { color: var(--link); font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
