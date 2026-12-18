@@ -336,7 +336,6 @@ export async function run(payload: Payload, cvPdf?: string) {
   payload.logger.info(`Experience (draft): ${experience.length}`)
 
   const certs = [
-    { name: 'API 570 Piping Inspector', issuer: 'API (American Petroleum Institute)', category: 'professional', pinned: false, order: 20 },
     { name: 'ASME B31.3 Process Piping', issuer: 'Engineering Tracks', category: 'technical', pinned: false, order: 30 },
   ]
   for (const c of certs) {
@@ -364,7 +363,7 @@ export async function run(payload: Payload, cvPdf?: string) {
       body: para(
         'I am a Senior Mechanical Engineer with 9+ years of mechanical construction on oil & gas, pipeline, refinery and power projects in Saudi Arabia, Egypt and Iraq, working with EPC contractors and as the site interface to clients including Saudi Aramco and SPPC.',
         'I lead installation of piping, static and rotating equipment (pumps, compressors, fin-fan air coolers, a synchronous condenser, storage tanks and pressure vessels) and mechanical packages, then take systems through inspection, hydrotest, mechanical completion, punch-list closure, reinstatement and handover to commissioning.',
-        'I plan and track mechanical work against the master schedule and coordinate civil, electrical, QA/QC, HSE, engineering and subcontractors to keep milestones on track. I work to ASME and API standards and hold API 570 and CSWIP 3.1 certifications.',
+        'I plan and track mechanical work against the master schedule and coordinate civil, electrical, QA/QC, HSE, engineering and subcontractors to keep milestones on track. I work to ASME and API standards, hold the CSWIP 3.1 Welding Inspector certification and am registered with the Saudi Council of Engineers.',
       ) as never,
       education: [{ qualification: 'B.Sc. in Mechanical Engineering', institution: 'Alexandria University', year: '2013 – 2017' }],
       languages: [

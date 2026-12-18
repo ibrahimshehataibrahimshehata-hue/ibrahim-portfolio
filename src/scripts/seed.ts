@@ -22,7 +22,7 @@ export async function run(payload: Payload) {
       specialty: 'Piping & Pipeline Specialist',
       youtubeChannelUrl: 'https://www.youtube.com/@ibrahimshehata2047',
       metaDescription:
-        'Senior Mechanical Construction Engineer: 9+ years on piping, pipeline, refinery and power projects in Saudi Arabia, Egypt and Iraq. API 570 and CSWIP 3.1 certified.',
+        'Senior Mechanical Construction Engineer: 9+ years on piping, pipeline, refinery and power projects in Saudi Arabia, Egypt and Iraq. CSWIP 3.1 certified Welding Inspector.',
     },
   })
 

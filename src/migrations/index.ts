@@ -1,5 +1,6 @@
 import * as migration_20261218_104522_initial from './20261218_104522_initial';
 import * as migration_20261218_114438_blob_storage from './20261218_114438_blob_storage';
+import * as migration_20261218_130000_credentials from './20261218_130000_credentials';
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: migration_20261218_114438_blob_storage.up,
     down: migration_20261218_114438_blob_storage.down,
     name: '20261218_114438_blob_storage'
+  },
+  {
+    up: migration_20261218_130000_credentials.up,
+    down: migration_20261218_130000_credentials.down,
+    name: '20261218_130000_credentials',
   },
 ];
