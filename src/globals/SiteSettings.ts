@@ -16,8 +16,8 @@ export const SiteSettings: GlobalConfig = {
           label: 'Identity',
           fields: [
             { type: 'row', fields: [
-              { name: 'name', type: 'text', required: true, defaultValue: 'Ibrahim Shahata' },
-              { name: 'jobTitle', type: 'text', required: true, defaultValue: 'Mechanical Construction Engineer' },
+              { name: 'name', type: 'text', required: true, defaultValue: 'Ibrahim Shehata' },
+              { name: 'jobTitle', type: 'text', required: true, defaultValue: 'Senior Mechanical Construction Engineer' },
             ] },
             { name: 'specialty', type: 'text', defaultValue: 'Piping & Pipeline Specialist' },
             { name: 'portrait', type: 'upload', relationTo: 'media', admin: { description: 'Professional portrait. It must be approved in the Photos library to appear.' } },

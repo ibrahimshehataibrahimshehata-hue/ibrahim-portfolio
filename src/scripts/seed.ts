@@ -1,5 +1,5 @@
 /**
- * Seeds ONLY facts already confirmed in the project brief: identity, years, countries,
+ * Seeds ONLY facts already confirmed by the owner (brief and CV): identity, years, countries,
  * clients, CSWIP 3.1, materials, skills and software. Everything else (employers, dates,
  * projects, photos) is entered by the owner in the admin. Safe to run more than once.
  *
@@ -18,11 +18,11 @@ async function main() {
     slug: 'site-settings',
     context,
     data: {
-      name: 'Ibrahim Shahata',
-      jobTitle: 'Mechanical Construction Engineer',
+      name: 'Ibrahim Shehata',
+      jobTitle: 'Senior Mechanical Construction Engineer',
       specialty: 'Piping & Pipeline Specialist',
       metaDescription:
-        'Mechanical Construction Engineer with 9+ years in piping, pipelines, Oil & Gas and power generation projects in Egypt, Iraq and Saudi Arabia. CSWIP 3.1 Welding Inspector.',
+        'Senior Mechanical Construction Engineer: 9+ years on piping, pipeline, refinery and power projects in Saudi Arabia, Egypt and Iraq. API 570 and CSWIP 3.1 certified.',
     },
   })
 
@@ -116,7 +116,7 @@ async function main() {
     })
   }
 
-  payload.logger.info('Seed complete: only facts from the brief were added.')
+  payload.logger.info('Seed complete: only confirmed facts (brief and CV) were added.')
   process.exit(0)
 }
 

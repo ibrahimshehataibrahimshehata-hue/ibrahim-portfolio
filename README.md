@@ -1,4 +1,4 @@
-# Ibrahim Shahata · portfolio website
+# Ibrahim Shehata · portfolio website
 
 Personal portfolio and CMS: Next.js 16 + Payload CMS 3 + PostgreSQL, styled with Tailwind CSS 4.
 

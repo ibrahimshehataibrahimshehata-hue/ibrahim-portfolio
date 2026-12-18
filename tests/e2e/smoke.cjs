@@ -13,7 +13,7 @@ const ok = (c, m) => { console.log(c ? 'ok -' : 'FAIL -', m); if (!c) fails++ }
 
   // Home
   await p.goto(BASE + '/', { waitUntil: 'networkidle' })
-  ok(await p.locator('h1').innerText() === 'Ibrahim Shahata', 'home shows the name as the main heading')
+  ok(await p.locator('h1').innerText() === 'Ibrahim Shehata', 'home shows the name as the main heading')
   ok(await p.locator('text=[Sample] Installed and hydrotested plant piping').count() > 0, 'featured project shows on home')
   ok(await p.locator('script[type="application/ld+json"]').count() > 0, 'structured data present')
 
