@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isOwner, isOwnerField } from '../access'
+import { apiKeyHeaderStrategy } from '../lib/apiKeyHeader'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -10,6 +11,9 @@ export const Users: CollectionConfig = {
     lockTime: 15 * 60 * 1000,
     tokenExpiration: 8 * 60 * 60,
     cookies: { sameSite: 'Lax', secure: process.env.NODE_ENV === 'production' },
+    // Off for every account until the owner ticks "Enable API Key" on their own user. Used for bulk photo uploads.
+    useAPIKey: true,
+    strategies: [apiKeyHeaderStrategy],
   },
   access: {
     // The very first account can be created from the admin sign-up screen; after that, only the owner adds users.
