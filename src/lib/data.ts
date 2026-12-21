@@ -124,6 +124,20 @@ export const getGalleryPhotos = cache(async (): Promise<Img[]> => {
   })
 })
 
+/** Approved photos assigned to a project in the Photo inbox, oldest shot first. */
+export const getProjectPhotos = cache(async (projectId: number): Promise<Img[]> => {
+  const payload = await getClient()
+  const res = await payload.find({
+    collection: 'media',
+    overrideAccess: false,
+    where: { and: [{ status: { equals: 'approved' } }, { project: { equals: projectId } }] },
+    depth: 0,
+    pagination: false,
+    sort: 'takenAt',
+  })
+  return images(res.docs)
+})
+
 export async function getCvUrl(): Promise<string | null> {
   const s = await getSettings()
   return asDocument(s.currentCv)?.url ?? null

@@ -11,7 +11,7 @@ import { PhotoSlot, Picture } from '../../../../components/site/Picture'
 import { ProjectCard } from '../../../../components/site/ProjectCard'
 import { ShareButton } from '../../../../components/site/ShareButton'
 import { btnGhostDark, btnPrimary } from '../../../../components/site/ui'
-import { asDocument, asImage, getProject, getProjects, getSettings, images } from '../../../../lib/data'
+import { asDocument, asImage, getProject, getProjectPhotos, getProjects, getSettings, images } from '../../../../lib/data'
 import { fmtRange, siteUrl } from '../../../../lib/format'
 import { JsonLd } from '../../../../lib/jsonld'
 import { countries, labelOf, photoActivities, projectCategories } from '../../../../lib/options'
@@ -45,8 +45,14 @@ export default async function ProjectPage({ params }: Props) {
   const [p, s] = await Promise.all([getProject(slug), getSettings()])
   if (!p) notFound()
 
-  const hero = asImage(p.heroImage)
-  const gallery = images(p.gallery).map(toSlide)
+  // The project's own gallery list comes first (in its chosen order), then every other
+  // approved photo assigned to this project in the Photo inbox.
+  const curated = images(p.gallery)
+  const seen = new Set(curated.map((m) => m.id))
+  const assigned = (await getProjectPhotos(p.id)).filter((m) => !seen.has(m.id))
+  const all = [...curated, ...assigned]
+  const hero = asImage(p.heroImage) ?? all[0] ?? null
+  const gallery = all.filter((m) => m.id !== hero?.id).map(toSlide)
   const beforeAfter = (p.beforeAfter ?? []).map((b) => ({ ...b, b: asImage(b.before), a: asImage(b.after) })).filter((b) => b.a && b.b)
   const videos = (p.videos ?? []).filter((v): v is Video => typeof v === 'object' && !!v?.youtubeId)
   const docs = (p.documents ?? []).map(asDocument).filter((d) => !!d)
