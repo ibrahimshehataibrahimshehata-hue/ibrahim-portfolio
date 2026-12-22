@@ -134,7 +134,11 @@ export const getGalleryPhotos = cache(async (): Promise<Img[]> => {
   })
   // Only photos attached to a published project (or no project) are shown in the public gallery.
   const published = new Set((await getProjects()).map((p) => p.id))
+  // The owner's portrait is a profile photo, not a site photo.
+  const s = await getSettings()
+  const portraitId = s.portrait && typeof s.portrait === 'object' ? s.portrait.id : s.portrait
   return res.docs.filter((m) => {
+    if (m.id === portraitId) return false
     const proj = m.project && typeof m.project === 'object' ? m.project.id : m.project
     return !proj || published.has(proj as number)
   })
