@@ -18,7 +18,7 @@ const playlists = [
     key: 'expansion',
     title: 'Expansion Project: an animated piping series',
     description: 'An animated series that follows a piping project to Saudi Aramco standards, from material take-off to welding.',
-    youtubePlaylistUrl: 'https://www.youtube.com/playlist?list=PLDke1TVeTknc',
+    youtubePlaylistUrl: '', // the earlier link was cut short; add the full playlist link in the admin
     order: 10,
   },
   {
