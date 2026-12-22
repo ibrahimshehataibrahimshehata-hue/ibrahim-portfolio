@@ -95,6 +95,22 @@ export const getVideos = cache(async (): Promise<Video[]> => {
   return (await payload.find({ collection: 'videos', ...o, where, depth: 1, pagination: false, sort: '-publishedAt' })).docs
 })
 
+/** Published videos linked to a project, newest first. */
+export const getProjectVideos = cache(async (projectId: number): Promise<Video[]> => {
+  const payload = await getClient()
+  const { where, ...o } = await opts()
+  return (
+    await payload.find({
+      collection: 'videos',
+      ...o,
+      where: { and: [{ project: { equals: projectId } }, ...(where ? [where] : [])] },
+      depth: 1,
+      pagination: false,
+      sort: '-publishedAt',
+    })
+  ).docs
+})
+
 export const getPlaylists = cache(async (): Promise<Playlist[]> => {
   const payload = await getClient()
   return (await payload.find({ collection: 'playlists', overrideAccess: false, pagination: false, sort: 'order' })).docs

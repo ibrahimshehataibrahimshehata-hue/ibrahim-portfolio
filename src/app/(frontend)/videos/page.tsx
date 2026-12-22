@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { LiteYouTube } from '../../../components/site/LiteYouTube'
+import { isPlayable, VideoPlayer } from '../../../components/site/VideoPlayer'
 import { Empty, PageHero, btnPrimary } from '../../../components/site/ui'
 import { getPlaylists, getSettings, getVideos } from '../../../lib/data'
 import { labelOf, videoCategories } from '../../../lib/options'
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 function VideoTile({ v }: { v: Video }) {
   return (
     <figure>
-      <LiteYouTube id={v.youtubeId!} title={v.title} />
+      <VideoPlayer video={v} />
       <figcaption className="mt-3">
         <p className="text-[13.5px] text-mut">{v.category ? labelOf(videoCategories, v.category) : 'Video'}</p>
         <h3 className="text-lg font-bold">{v.title}</h3>
@@ -27,14 +27,14 @@ function VideoTile({ v }: { v: Video }) {
 
 export default async function VideosPage() {
   const [videos, playlists, s] = await Promise.all([getVideos(), getPlaylists(), getSettings()])
-  const valid = videos.filter((v) => v.youtubeId)
+  const valid = videos.filter(isPlayable)
   const byEpisode = (a: Video, b: Video) => (a.episode ?? 999) - (b.episode ?? 999)
   const byPlaylist = playlists.map((p) => ({ p, items: valid.filter((v) => (typeof v.playlist === 'object' ? v.playlist?.id : v.playlist) === p.id).sort(byEpisode) })).filter((g) => g.items.length)
   const loose = valid.filter((v) => !v.playlist || !byPlaylist.some((g) => g.items.includes(v)))
   return (
     <>
       <PageHero title="Videos" eyebrow="On site, on video" crumbs={[{ label: 'Videos', href: '/videos' }]}>
-        Videos load from YouTube only when you press play.
+        Videos load only when you press play.
       </PageHero>
       <section className="wrap py-14">
         {valid.length === 0 && <Empty>Videos will be added soon.</Empty>}

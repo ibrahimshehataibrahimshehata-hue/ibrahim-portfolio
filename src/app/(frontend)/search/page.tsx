@@ -20,7 +20,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       ...projects.map((p) => ({ type: 'Project', title: p.title, href: `/projects/${p.slug}`, text: p.summary || p.headline || '', hay: [p.title, p.headline, p.summary, p.client, p.mainContractor, p.city, p.position, p.projectType, ...(p.categories ?? []).map((c) => labelOf(projectCategories, c)), ...(p.scope ?? []).map((x) => x.item), ...(p.activities ?? []).map((x) => x.item)].join(' ') })),
       ...certs.map((c) => ({ type: 'Certificate', title: c.name, href: `/certificates/${c.slug}`, text: `${c.issuer} · ${labelOf(certificateCategories, c.category)}`, hay: [c.name, c.issuer, c.description, labelOf(certificateCategories, c.category)].join(' ') })),
       ...skills.flatMap((g) => (g.items ?? []).map((i) => ({ type: 'Skill', title: i.name, href: '/skills', text: g.title, hay: [i.name, i.detail, g.title].join(' ') }))),
-      ...videos.filter((v) => v.youtubeId).map((v) => ({ type: 'Video', title: v.title, href: `https://www.youtube.com/watch?v=${v.youtubeId}`, external: true, text: v.description ?? '', hay: [v.title, v.description].join(' ') })),
+      ...videos.filter((v) => v.youtubeId || v.file).map((v) => ({ type: 'Video', title: v.title, href: v.youtubeId ? `https://www.youtube.com/watch?v=${v.youtubeId}` : '/videos', external: !!v.youtubeId, text: v.description ?? '', hay: [v.title, v.description].join(' ') })),
       ...exp.map((e) => ({ type: 'Experience', title: `${e.position}, ${e.employer}`, href: '/experience', text: e.summary ?? '', hay: [e.position, e.employer, e.sector, e.summary, ...(e.achievements ?? []).map((a) => a.item)].join(' ') })),
     ]
     const words = norm(q).split(/\s+/).filter(Boolean)

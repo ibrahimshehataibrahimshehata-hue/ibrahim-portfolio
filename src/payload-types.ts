@@ -72,6 +72,7 @@ export interface Config {
     certificates: Certificate;
     skills: Skill;
     videos: Video;
+    'video-files': VideoFile;
     playlists: Playlist;
     profiles: Profile;
     media: Media;
@@ -90,6 +91,7 @@ export interface Config {
     certificates: CertificatesSelect<false> | CertificatesSelect<true>;
     skills: SkillsSelect<false> | SkillsSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
+    'video-files': VideoFilesSelect<false> | VideoFilesSelect<true>;
     playlists: PlaylistsSelect<false> | PlaylistsSelect<true>;
     profiles: ProfilesSelect<false> | ProfilesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -393,9 +395,13 @@ export interface Video {
   id: number;
   title: string;
   /**
-   * Paste the video link, e.g. https://www.youtube.com/watch?v=…
+   * Paste the video link, e.g. https://www.youtube.com/watch?v=…. Leave empty to use an uploaded video file instead.
    */
-  youtubeUrl: string;
+  youtubeUrl?: string | null;
+  /**
+   * MP4 works on every browser. Used when there is no YouTube link.
+   */
+  file?: (number | null) | VideoFile;
   youtubeId?: string | null;
   description?: string | null;
   category?: ('site' | 'welding' | 'hydrotest' | 'fabrication' | 'explainer' | 'other') | null;
@@ -410,6 +416,29 @@ export interface Video {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "video-files".
+ */
+export interface VideoFile {
+  id: number;
+  /**
+   * Private note, never shown on the site.
+   */
+  note?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -685,6 +714,10 @@ export interface PayloadLockedDocument {
         value: number | Video;
       } | null)
     | ({
+        relationTo: 'video-files';
+        value: number | VideoFile;
+      } | null)
+    | ({
         relationTo: 'playlists';
         value: number | Playlist;
       } | null)
@@ -902,6 +935,7 @@ export interface SkillsSelect<T extends boolean = true> {
 export interface VideosSelect<T extends boolean = true> {
   title?: T;
   youtubeUrl?: T;
+  file?: T;
   youtubeId?: T;
   description?: T;
   category?: T;
@@ -913,6 +947,25 @@ export interface VideosSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "video-files_select".
+ */
+export interface VideoFilesSelect<T extends boolean = true> {
+  note?: T;
+  _objectKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -2,10 +2,21 @@ import { labelOf, videoCategories } from '../../lib/options'
 import { youtubeThumb } from '../../lib/youtube'
 import type { Video } from '../../payload-types'
 import { IconPlay } from './Icons'
+import { videoFileOf, VideoPlayer } from './VideoPlayer'
 
 /** Links straight to YouTube. Thumbnails come from YouTube's image server; no player loads until clicked on the videos page. */
 export function VideoCard({ video }: { video: Video }) {
-  if (!video.youtubeId) return null
+  if (!video.youtubeId) {
+    // Uploaded file: play it in place.
+    if (!videoFileOf(video)) return null
+    return (
+      <div>
+        <VideoPlayer video={video} />
+        <p className="mt-3 text-[13.5px] text-mut">{video.category ? labelOf(videoCategories, video.category) : 'Video'}</p>
+        <h3 className="mt-0.5 text-lg font-bold">{video.title}</h3>
+      </div>
+    )
+  }
   return (
     <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} target="_blank" rel="noopener noreferrer" className="group block no-underline">
       <div className="relative aspect-video overflow-hidden rounded-xl bg-steel-2">

@@ -16,9 +16,15 @@ export const Videos: CollectionConfig = {
     {
       name: 'youtubeUrl',
       type: 'text',
-      required: true,
       label: 'YouTube link',
-      admin: { description: 'Paste the video link, e.g. https://www.youtube.com/watch?v=…' },
+      admin: { description: 'Paste the video link, e.g. https://www.youtube.com/watch?v=…. Leave empty to use an uploaded video file instead.' },
+    },
+    {
+      name: 'file',
+      type: 'upload',
+      relationTo: 'video-files',
+      label: 'Or upload a video file',
+      admin: { description: 'MP4 works on every browser. Used when there is no YouTube link.' },
     },
     { name: 'youtubeId', type: 'text', index: true, admin: { readOnly: true, position: 'sidebar' } },
     { name: 'description', type: 'textarea' },
@@ -33,12 +39,21 @@ export const Videos: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [
-      ({ data }) => {
+      ({ data, originalDoc }) => {
         if (data.youtubeUrl !== undefined) {
-          const id = youtubeId(data.youtubeUrl)
-          if (!id) throw new APIError('That does not look like a YouTube video link.', 400, undefined, true)
-          data.youtubeId = id
+          const url = typeof data.youtubeUrl === 'string' ? data.youtubeUrl.trim() : ''
+          if (url) {
+            const id = youtubeId(url)
+            if (!id) throw new APIError('That does not look like a YouTube video link.', 400, undefined, true)
+            data.youtubeId = id
+          } else {
+            data.youtubeUrl = null
+            data.youtubeId = null
+          }
         }
+        const hasYouTube = data.youtubeId ?? (data.youtubeUrl === undefined ? originalDoc?.youtubeId : null)
+        const hasFile = data.file !== undefined ? data.file : originalDoc?.file
+        if (!hasYouTube && !hasFile) throw new APIError('Add a YouTube link or upload a video file.', 400, undefined, true)
         return data
       },
     ],

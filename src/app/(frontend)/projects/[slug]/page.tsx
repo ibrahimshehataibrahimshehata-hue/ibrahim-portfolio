@@ -6,12 +6,12 @@ import { notFound } from 'next/navigation'
 import { BeforeAfter } from '../../../../components/site/BeforeAfter'
 import { FilterableGallery } from '../../../../components/site/FilterableGallery'
 import { IconDownload, IconFile } from '../../../../components/site/Icons'
-import { LiteYouTube } from '../../../../components/site/LiteYouTube'
+import { isPlayable, VideoPlayer } from '../../../../components/site/VideoPlayer'
 import { PhotoSlot, Picture } from '../../../../components/site/Picture'
 import { ProjectCard } from '../../../../components/site/ProjectCard'
 import { ShareButton } from '../../../../components/site/ShareButton'
 import { btnGhostDark, btnPrimary } from '../../../../components/site/ui'
-import { asDocument, asImage, getProject, getProjectPhotos, getProjects, getSettings, images } from '../../../../lib/data'
+import { asDocument, asImage, getProject, getProjectPhotos, getProjectVideos, getProjects, getSettings, images } from '../../../../lib/data'
 import { fmtRange, siteUrl } from '../../../../lib/format'
 import { JsonLd } from '../../../../lib/jsonld'
 import { countries, labelOf, photoActivities, projectCategories } from '../../../../lib/options'
@@ -54,7 +54,10 @@ export default async function ProjectPage({ params }: Props) {
   const hero = asImage(p.heroImage) ?? all[0] ?? null
   const gallery = all.filter((m) => m.id !== hero?.id).map(toSlide)
   const beforeAfter = (p.beforeAfter ?? []).map((b) => ({ ...b, b: asImage(b.before), a: asImage(b.after) })).filter((b) => b.a && b.b)
-  const videos = (p.videos ?? []).filter((v): v is Video => typeof v === 'object' && !!v?.youtubeId)
+  const picked = (p.videos ?? []).filter((v): v is Video => typeof v === 'object' && !!v && isPlayable(v))
+  const pickedIds = new Set(picked.map((v) => v.id))
+  // Videos picked on the project come first, then every other published video linked to it.
+  const videos = [...picked, ...(await getProjectVideos(p.id)).filter((v) => !pickedIds.has(v.id) && isPlayable(v))]
   const docs = (p.documents ?? []).map(asDocument).filter((d) => !!d)
   const related = (p.related ?? []).filter((r): r is Project => typeof r === 'object' && r?._status === 'published')
   const cat = p.categories?.[0]
@@ -220,7 +223,7 @@ export default async function ProjectPage({ params }: Props) {
               <h2 className="mb-5 text-2xl font-extrabold">Project video</h2>
               <div className="grid gap-6">
                 {videos.map((v) => (
-                  <figure key={v.id}><LiteYouTube id={v.youtubeId!} title={v.title} /><figcaption className="mt-2 text-[14.5px] text-mut">{v.title}</figcaption></figure>
+                  <figure key={v.id}><VideoPlayer video={v} /><figcaption className="mt-2 text-[14.5px] text-mut">{v.title}</figcaption></figure>
                 ))}
               </div>
             </div>

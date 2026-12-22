@@ -17,6 +17,7 @@ import { Profiles } from './collections/Profiles'
 import { Projects } from './collections/Projects'
 import { Skills } from './collections/Skills'
 import { Users } from './collections/Users'
+import { VideoFiles } from './collections/VideoFiles'
 import { Videos } from './collections/Videos'
 import { AboutPage } from './globals/AboutPage'
 import { HomePage } from './globals/HomePage'
@@ -56,7 +57,7 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Projects, Experience, Certificates, Skills, Videos, Playlists, Profiles, Media, Documents, Messages, Users],
+  collections: [Projects, Experience, Certificates, Skills, Videos, VideoFiles, Playlists, Profiles, Media, Documents, Messages, Users],
   globals: [SiteSettings, HomePage, AboutPage],
   editor: lexicalEditor(),
   secret: secret || 'dev-only-secret-change-me',
@@ -70,11 +71,15 @@ export default buildConfig({
   upload: { limits: { fileSize: 25 * 1024 * 1024 } },
   sharp,
   plugins: blobToken
-    ? [vercelBlobStorage({ collections: { media: true, documents: true }, token: blobToken, addRandomSuffix: true })]
+    ? [vercelBlobStorage({ collections: { media: true, documents: true }, token: blobToken, addRandomSuffix: true }),
+        // Video files go straight from the browser to Blob storage, so they are not capped by
+        // Vercel's 4.5 MB request limit. Only signed-in users can get an upload token. Photos and
+        // documents keep uploading through the server, where their checks (duplicates, EXIF) run.
+        vercelBlobStorage({ collections: { 'video-files': true }, token: blobToken, addRandomSuffix: true, clientUploads: true }),]
     : useS3
     ? [
         s3Storage({
-          collections: { media: true, documents: true },
+          collections: { media: true, documents: true, 'video-files': true },
           bucket: process.env.S3_BUCKET as string,
           config: {
             endpoint: process.env.S3_ENDPOINT,
