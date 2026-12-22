@@ -29,9 +29,9 @@ export function FilterableGallery({ slides, activities, projects, layout = 'grid
             </div>
           )}
           {projects && projects.length > 1 && (
-            <label className="ml-auto">
+            <label className="w-full min-w-0 sm:ml-auto sm:w-auto sm:max-w-sm">
               <span className="sr-only">Project</span>
-              <select value={project} onChange={(e) => setProject(e.target.value)} className="rounded-lg border border-line bg-panel px-3 py-2">
+              <select value={project} onChange={(e) => setProject(e.target.value)} className="w-full max-w-full truncate rounded-lg border border-line bg-panel px-3 py-2 sm:w-auto">
                 <option value="">All projects</option>
                 {projects.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
               </select>
