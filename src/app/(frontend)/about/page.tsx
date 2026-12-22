@@ -3,9 +3,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { IconDownload } from '../../../components/site/Icons'
-import { Picture } from '../../../components/site/Picture'
 import { PageHero, btnGhost, btnPrimary } from '../../../components/site/ui'
-import { asImage, getAbout, getHome, getSettings } from '../../../lib/data'
+import { getAbout, getHome, getSettings } from '../../../lib/data'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()
@@ -14,7 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const [s, about, home] = await Promise.all([getSettings(), getAbout(), getHome()])
-  const portrait = asImage(s.portrait)
   return (
     <>
       <PageHero title={about.headline || `About ${s.name}`} eyebrow={s.jobTitle} crumbs={[{ label: 'About', href: '/about' }]} />
@@ -28,7 +26,6 @@ export default async function AboutPage() {
           </div>
         </div>
         <aside className="grid h-fit gap-6">
-          {portrait && <Picture image={portrait} size="card" sizes="(min-width:1024px) 400px, 100vw" className="block overflow-hidden rounded-xl" imgClassName="aspect-[4/5] w-full object-cover" />}
           {about.education && about.education.length > 0 && (
             <div className="rounded-xl border border-line bg-panel p-6">
               <h2 className="text-xl font-extrabold">Education</h2>

@@ -7,7 +7,7 @@ import type { NavItem } from '../../lib/nav'
 import { IconChevron, IconClose, IconDownload, IconMenu, IconSearch } from './Icons'
 import { ThemeToggle } from './ThemeToggle'
 
-export function HeaderNav({ items, name, jobTitle }: { items: NavItem[]; name: string; jobTitle: string }) {
+export function HeaderNav({ items, name, jobTitle, photo }: { items: NavItem[]; name: string; jobTitle: string; photo?: string | null }) {
   const pathname = usePathname()
   const [open, setOpen] = useState<string | null>(null)
   const [mobile, setMobile] = useState(false)
@@ -45,7 +45,12 @@ export function HeaderNav({ items, name, jobTitle }: { items: NavItem[]; name: s
     <header ref={ref} className="sticky top-0 z-40 bg-steel text-on-steel shadow-[0_1px_0_#ffffff14]">
       <div className="wrap flex h-[72px] items-center gap-4">
         <Link href="/" className="mr-auto flex min-w-0 items-center gap-3 no-underline">
-          <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-accent font-display text-[15px] font-extrabold text-white">IS</span>
+          {photo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- a 40px header thumbnail; already resized on upload
+            <img src={photo} alt="" aria-hidden width={40} height={40} className="h-10 w-10 shrink-0 rounded-full object-cover object-top ring-2 ring-accent" />
+          ) : (
+            <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-accent font-display text-[15px] font-extrabold text-white">IS</span>
+          )}
           <span className="min-w-0 leading-tight">
             <span className="block truncate font-display text-[17px] font-extrabold text-white">{name}</span>
             <span className="block truncate text-[12.5px] text-on-steel-mut">{jobTitle}</span>

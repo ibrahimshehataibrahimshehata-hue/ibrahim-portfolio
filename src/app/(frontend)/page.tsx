@@ -3,11 +3,10 @@ import Link from 'next/link'
 import { ContactForm } from '../../components/site/ContactForm'
 import { HeroArt } from '../../components/site/HeroArt'
 import { IconDownload } from '../../components/site/Icons'
-import { Picture } from '../../components/site/Picture'
 import { ProjectCard } from '../../components/site/ProjectCard'
 import { SectionHead, btnGhostDark, btnPrimary } from '../../components/site/ui'
 import { VideoCard } from '../../components/site/VideoCard'
-import { asImage, getCertificates, getExperience, getHome, getProfiles, getProjects, getSettings, getSkills, getVideos } from '../../lib/data'
+import { getCertificates, getExperience, getHome, getProfiles, getProjects, getSettings, getSkills, getVideos } from '../../lib/data'
 import { fmtYear, yearSpan } from '../../lib/format'
 import { JsonLd, personLd } from '../../lib/jsonld'
 import { certificateCategories, countries, labelOf } from '../../lib/options'
@@ -24,7 +23,6 @@ export default async function Home() {
     getProfiles(),
     getSkills(),
   ])
-  const portrait = asImage(s.portrait)
   const featured = (projects.filter((p) => p.featured).length ? projects.filter((p) => p.featured) : projects).slice(0, 3)
   const headline = certs.find((c) => c.pinned) ?? null
   const otherCerts = certs.filter((c) => c !== headline).slice(0, 3)
@@ -68,11 +66,6 @@ export default async function Home() {
           </div>
           <div className="relative -mx-[max(20px,4vw)] min-h-[340px] overflow-hidden lg:mx-0 lg:min-h-[520px]">
             <HeroArt className="absolute inset-0 h-full w-full" />
-            {portrait && (
-              <div className="absolute right-[8%] bottom-0 w-[58%] max-w-[360px] overflow-hidden rounded-t-xl shadow-2xl">
-                <Picture image={portrait} size="large" priority sizes="(min-width:1024px) 360px, 60vw" className="block aspect-[4/5]" />
-              </div>
-            )}
           </div>
         </div>
       </section>
